@@ -8,8 +8,10 @@ An interactive climate risk dashboard, analytical notebook, and policy briefing 
 
 | File | Description |
 | :--- | :--- |
-| **`monsoon_risk_monitor.html`** | Interactive, zero-backend web dashboard built with Chart.js, PapaParse, Tailwind CSS, and Gemini AI. |
-| **`Sub_Division_IMD_2017.csv`** | Source dataset: IMD sub-divisional monthly rainfall records (1901–2017). |
+| **`monsoon_risk_monitor.html`** | Interactive, zero-backend web dashboard built with Chart.js, PapaParse, SheetJS, Tailwind CSS, and Gemini AI. |
+| **`Sub_Division_IMD_2017.csv`** | Source dataset: raw IMD sub-divisional monthly rainfall records (1901–2017). |
+| **`Sub_Division_IMD_2017_imputed_highlighted.xlsx`** | Cleaned Excel dataset with missing rainfall values imputed in python (linear interpolation with median fallback) and highlighted. |
+| **`rainfall_data_imputation.ipynb`** | Jupyter Notebook performing missing-data imputation and exporting the highlighted Excel workbook. |
 | **`monsoon_risk_monitor.ipynb`** | Jupyter Notebook containing exploratory data analysis (EDA) and statistical verification. |
 | **`Prioritizing India's Drought-Resilience Funding.pptx`** | Executive policy presentation summarizing key findings and drought-funding priorities. |
 
@@ -17,7 +19,7 @@ An interactive climate risk dashboard, analytical notebook, and policy briefing 
 
 ## Key Dashboard Features
 
-* **In-Browser CSV Processing:** Upload `Sub_Division_IMD_2017.csv` directly via the **Upload CSV** button—no server or setup required. Rows missing `JJAS` or `ANNUAL` values are automatically skipped.
+* **In-Browser CSV & Excel Processing:** Upload either **`Sub_Division_IMD_2017.csv`** or **`Sub_Division_IMD_2017_imputed_highlighted.xlsx`** directly via the **Upload CSV / Excel** button—no server or setup required.
 * **Dynamic Year-Range Filtering:** Dual slider (`1901–2017`) that filters both charts and recalculates subdivision normals, monsoon share, swing (CV), deficit counts, and missing years in real time.
 * **Interactive Visualizations (Chart.js):**
   * **Headline Risk Cards:** Worst national monsoon year, highest inter-annual swing, and steepest 30-year decline (`1958–1987` vs. `1988–2017`).
@@ -34,9 +36,9 @@ An interactive climate risk dashboard, analytical notebook, and policy briefing 
 
 1. Clone or download this repository.
 2. Open **`monsoon_risk_monitor.html`** in any modern web browser.
-3. Click **Upload CSV** in the top-right corner and select **`Sub_Division_IMD_2017.csv`**.
+3. Click **Upload CSV / Excel** in the top-right corner and select **`Sub_Division_IMD_2017_imputed_highlighted.xlsx`** (or the raw **`Sub_Division_IMD_2017.csv`**).
 
-> **Note:** To view the Python analysis, open `monsoon_risk_monitor.ipynb` in Jupyter Notebook, VS Code, or Google Colab.
+> **Note:** To view the Python workflows, open `rainfall_data_imputation.ipynb` or `monsoon_risk_monitor.ipynb` in Jupyter Notebook, VS Code, or Google Colab.
 
 ---
 
